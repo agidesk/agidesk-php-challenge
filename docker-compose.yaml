@@ -1,0 +1,61 @@
+services:
+  app:
+    container_name: php_challenge_app
+    build:
+      context: ./docker
+      dockerfile: Dockerfile
+    volumes:
+      - .:/var/www/html
+    depends_on:
+      mysql:
+        condition: service_healthy
+    ports:
+      - "8090:80"
+    environment:
+      - CI_ENVIRONMENT=development
+    networks:
+      - php-challenge-network
+    restart: unless-stopped
+
+  mysql:
+    image: mysql:8
+    container_name: php_challenge_mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: challenge123
+      MYSQL_DATABASE: php_challenge_db
+      MYSQL_USER: challenge
+      MYSQL_PASSWORD: challenge123
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./docker/mysql/my.cnf:/etc/mysql/conf.d/my.cnf
+    command: >
+      mysqld
+      --mysql-native-password=ON
+      --character-set-server=utf8mb4
+      --collation-server=utf8mb4_unicode_ci
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-pchallenge123"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - php-challenge-network
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    container_name: php_challenge_redis
+    ports:
+      - "6380:6379"
+    networks:
+      - php-challenge-network
+    restart: unless-stopped
+
+volumes:
+  mysql_data:
+
+networks:
+  php-challenge-network:
+    driver: bridge

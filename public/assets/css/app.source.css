@@ -1,0 +1,20 @@
+@import "tailwindcss";
+
+@source "../../app/Views";
+@source "../assets/js";
+
+.ui-sidebar {
+    display: none;
+    position: fixed;
+    top: 41px;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 100;
+    overflow-y: auto;
+    background: #fff;
+}
+
+.ui-sidebar-content {
+    padding: 1.5rem;
+}
