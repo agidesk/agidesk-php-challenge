@@ -35,6 +35,9 @@ RUN a2enmod rewrite headers \
     && a2dissite 000-default \
     && a2ensite php-challenge
 
+# Trust bind-mounted repo (suppresses Git dubious ownership warning)
+RUN git config --global --add safe.directory /var/www/html
+
 WORKDIR /var/www/html
 
 # Entrypoint to fix writable permissions on bind-mounted volumes
