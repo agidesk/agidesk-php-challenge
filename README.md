@@ -24,7 +24,13 @@ On the terminal, inside the repository, build the containers using Docker:
 docker compose up -d --build
 ```
 
-Wait for all 3 containers to start (first build takes ~2 minutes), then run the migrations and seed data:
+Wait for all 3 containers to start (first build takes ~2 minutes), then install the project dependencies:
+```bash
+docker exec php_challenge_app composer install
+docker exec php_challenge_app npm install
+```
+
+Run the migrations and seed data:
 ```bash
 docker exec php_challenge_app php spark migrate
 docker exec php_challenge_app php spark db:seed DatabaseSeeder
